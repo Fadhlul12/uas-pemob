@@ -9,6 +9,7 @@ import {
   ScrollView,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useProducts } from '../hooks/useProducts';
 import ProductCard from '../components/ProductCard';
@@ -96,7 +97,7 @@ export default function HomeScreen({ navigation }) {
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
 
       {/* Header */}
@@ -210,7 +211,7 @@ export default function HomeScreen({ navigation }) {
           windowSize={5}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 

@@ -14,12 +14,14 @@ import { useCart } from '../context/CartContext';
 import CustomButton from '../components/CustomButton';
 import { Colors, BorderRadius, FontSize, FontWeight, Spacing } from '../theme/colors';
 
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 /**
  * ProfileScreen — Profil user & logout
  */
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
-  const { cartCount, wishlistItems } = useCart();
+  const { cartCount, wishlistItems, transactionCount } = useCart();
 
   const handleLogout = () => {
     Alert.alert('Logout', 'Yakin ingin keluar?', [
@@ -29,11 +31,11 @@ export default function ProfileScreen() {
   };
 
   const fullName = user
-    ? `${user.firstName || ''} ${user.lastName || ''}`.trim()
+    ? (user.Name || `${user.firstName || ''} ${user.lastName || ''}`).trim()
     : 'Pengguna';
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
 
       <ScrollView
@@ -76,7 +78,7 @@ export default function ProfileScreen() {
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
-            <Text style={styles.statValue}>0</Text>
+            <Text style={styles.statValue}>{transactionCount}</Text>
             <Text style={styles.statLabel}>Transaksi</Text>
           </View>
         </View>
@@ -122,7 +124,7 @@ export default function ProfileScreen() {
               />
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>Angkatan</Text>
-                <Text style={styles.infoValue}>2024</Text>
+                <Text style={styles.infoValue}>2023</Text>
               </View>
             </View>
           </View>
@@ -159,18 +161,20 @@ export default function ProfileScreen() {
         </View>
 
         {/* Logout */}
-        <CustomButton
-          title="Logout"
-          onPress={handleLogout}
-          variant="danger"
-          icon="log-out-outline"
-          style={styles.logoutBtn}
-        />
+        <View style={styles.logoutContainer}>
+          <CustomButton
+            title="Logout"
+            onPress={handleLogout}
+            variant="danger"
+            icon="log-out-outline"
+            style={styles.logoutBtn}
+          />
+        </View>
 
         {/* Footer */}
         <Text style={styles.footer}>KampusMarket v1.0 • UAS Pemrograman Mobile</Text>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -362,9 +366,12 @@ const styles = StyleSheet.create({
   },
 
   // Logout
-  logoutBtn: {
-    marginHorizontal: Spacing.xl,
+  logoutContainer: {
+    paddingHorizontal: Spacing.xl,
     marginTop: Spacing.xxl,
+  },
+  logoutBtn: {
+    // style khusus tombol (jika ada)
   },
 
   // Footer

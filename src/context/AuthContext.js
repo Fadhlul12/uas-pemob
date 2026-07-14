@@ -15,18 +15,22 @@ export function AuthProvider({ children }) {
    * Login via DummyJSON API
    */
   const login = async (username, password) => {
-    const data = await apiLogin(username, password);
-    setUser({
-      id: data.id,
-      username: data.username,
-      email: data.email,
-      firstName: data.firstName,
-      lastName: data.lastName,
-      image: data.image,
-      gender: data.gender,
-    });
-    setToken(data.accessToken || data.token);
-    return data;
+    // Simulasi delay network
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
+    // Bebas login pakai apa saja, anggap selalu berhasil
+    const fakeUser = {
+      id: Date.now(),
+      username: username,
+      email: `${username}@student.uir.ac.id`,
+      Name: username,      
+      image: `https://dummyjson.com/icon/${username}/150`,
+      gender: 'unknown',
+    };
+
+    setUser(fakeUser);
+    setToken('fake-token-' + Date.now());
+    return fakeUser;
   };
 
   /**

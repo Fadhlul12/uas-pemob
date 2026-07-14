@@ -102,7 +102,7 @@ export default function LoginScreen() {
     } catch (err) {
       Alert.alert(
         'Login Gagal',
-        err.message || 'Username atau password salah. Coba: emilys / emilyspass'
+        err.message || 'Terjadi kesalahan, silakan coba lagi'
       );
     } finally {
       setLoading(false);
@@ -223,18 +223,6 @@ export default function LoginScreen() {
                   style={styles.submitButton}
                 />
 
-                {/* Hint */}
-                <View style={styles.hintContainer}>
-                  <Ionicons
-                    name="information-circle-outline"
-                    size={16}
-                    color={Colors.textMuted}
-                  />
-                  <Text style={styles.hintText}>
-                    Demo: username <Text style={styles.hintBold}>emilys</Text>{' '}
-                    password <Text style={styles.hintBold}>emilyspass</Text>
-                  </Text>
-                </View>
               </>
             ) : (
               <>

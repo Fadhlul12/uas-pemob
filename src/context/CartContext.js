@@ -8,6 +8,7 @@ const CartContext = createContext(null);
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState([]);
   const [wishlistItems, setWishlistItems] = useState([]);
+  const [transactionCount, setTransactionCount] = useState(0);
 
   // ========== CART ==========
 
@@ -45,6 +46,10 @@ export function CartProvider({ children }) {
     setCartItems([]);
   }, []);
 
+  const addTransaction = useCallback(() => {
+    setTransactionCount((prev) => prev + 1);
+  }, []);
+
   const cartTotal = useMemo(() => {
     return cartItems.reduce(
       (sum, item) => sum + item.price * item.quantity,
@@ -80,10 +85,12 @@ export function CartProvider({ children }) {
       cartItems,
       cartTotal,
       cartCount,
+      transactionCount,
       addToCart,
       removeFromCart,
       updateQuantity,
       clearCart,
+      addTransaction,
       wishlistItems,
       toggleWishlist,
       isInWishlist,
@@ -92,10 +99,12 @@ export function CartProvider({ children }) {
       cartItems,
       cartTotal,
       cartCount,
+      transactionCount,
       addToCart,
       removeFromCart,
       updateQuantity,
       clearCart,
+      addTransaction,
       wishlistItems,
       toggleWishlist,
       isInWishlist,
